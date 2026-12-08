@@ -26,11 +26,15 @@
 
       <Border x:Name="Hero" Background="{ThemeResource HeroBackgroundBrush}"
               BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" BorderThickness="1" CornerRadius="12" Padding="40,32">
-        <Grid ColumnSpacing="48">
+        <Grid x:Name="HeroGrid" ColumnSpacing="48" RowSpacing="32" SizeChanged="OnHeroSizeChanged">
           <Grid.ColumnDefinitions>
             <ColumnDefinition Width="*" />
             <ColumnDefinition Width="Auto" />
           </Grid.ColumnDefinitions>
+          <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+          </Grid.RowDefinitions>
 
           <StackPanel Spacing="16" VerticalAlignment="Center" MaxWidth="560" HorizontalAlignment="Left">
             <TextBlock Text="Turn the knobs. Copy the XAML." Style="{StaticResource TitleLargeTextBlockStyle}" />
@@ -45,7 +49,7 @@
           </StackPanel>
 
           <!-- Live controls, not a picture of them: they respond if you touch them. -->
-          <Grid x:Name="LiveWall" Grid.Column="1" ColumnSpacing="12" RowSpacing="12" Width="440">
+          <Grid x:Name="LiveWall" Grid.Column="1" ColumnSpacing="12" RowSpacing="12" Width="440" HorizontalAlignment="Left">
             <Grid.ColumnDefinitions>
               <ColumnDefinition Width="*" />
               <ColumnDefinition Width="*" />

@@ -66,4 +66,14 @@ public sealed partial class HomePage : Page
 
     private void OnBrushesClick(object sender, RoutedEventArgs e) =>
         AppServices.Navigate?.Invoke(Routes.Brushes);
+
+    // Below this the headline column gets squeezed to a few letters, so the live wall moves under it.
+    private const double SideBySideMinWidth = 440 + 48 + 400;
+
+    private void OnHeroSizeChanged(object sender, SizeChangedEventArgs e)
+    {
+        var sideBySide = e.NewSize.Width >= SideBySideMinWidth;
+        Grid.SetRow(LiveWall, sideBySide ? 0 : 1);
+        Grid.SetColumn(LiveWall, sideBySide ? 1 : 0);
+    }
 }
