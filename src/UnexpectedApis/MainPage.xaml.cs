@@ -23,6 +23,7 @@ public sealed partial class MainPage : Page
     private readonly List<NavigationViewItem> _navItems = new();
     private readonly List<SearchEntry<SearchResult>> _searchEntries = BuildSearchEntries();
     private bool _syncingSelection;
+    private string? _launchRoute;
 
     public MainPage()
     {
@@ -56,6 +57,13 @@ public sealed partial class MainPage : Page
         ActualThemeChanged += (_, _) => UpdateCaptionButtons();
     }
 
+    // A route ("sample:skcanvas", "token:brushes") as the launch argument opens it instead of Home.
+    protected override void OnNavigatedTo(NavigationEventArgs e)
+    {
+        base.OnNavigatedTo(e);
+        _launchRoute = (e.Parameter as string)?.Trim() is { Length: > 0 } route ? route : null;
+    }
+
     private void OnLoaded(object sender, RoutedEventArgs e)
     {
         Loaded -= OnLoaded;
@@ -68,7 +76,7 @@ public sealed partial class MainPage : Page
             window.AppWindow.Resize(new SizeInt32((int)(InitialWidth * scale), (int)(InitialHeight * scale)));
         }
 
-        Go(Routes.Home);
+        Go(_launchRoute ?? Routes.Home);
 
 #if DEBUG
         SmokeRunner.StartIfRequested(ContentFrame);

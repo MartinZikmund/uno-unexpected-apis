@@ -44,7 +44,7 @@ foreach ($tool in 'Uno.UI.Tasks', 'Uno.UI.SourceGenerators') {
 if (-not $SkipPayload) {
     # Portable, framework-dependent: the head brings the runtime and the natives. A win-x64 publish would make
     # the CommunityToolkit projects restore runtime packs for their wasm/mobile TFMs too.
-    dotnet publish "$root\..\UnexpectedApis\UnexpectedApis.csproj" -f net10.0-desktop -c $Configuration --self-contained false `
+    dotnet publish "$root\..\UnexpectedApis\UnexpectedApis.csproj" -f net10.0-desktop -c $Configuration --self-contained false -p:UnoXboxPayload=true `
         @noAudit -o $payload /v:q
     if ($LASTEXITCODE -ne 0) { throw "UnexpectedApis payload failed ($LASTEXITCODE)" }
 }
