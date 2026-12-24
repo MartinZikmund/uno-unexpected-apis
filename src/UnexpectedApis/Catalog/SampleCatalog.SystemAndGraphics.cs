@@ -115,7 +115,7 @@ public static partial class SampleCatalog
                     new MPoint(center),
                     mapControl.Map.Navigator.Resolutions[11]);
                 """)
-            .Tip("Needs the Mapsui.WinUI package and internet access for the tiles. Mapsui.Uno.WinUI 5.2 is built for Uno 6 and crashes the app at startup on Uno 7.1, so other heads wait for a rebuilt Mapsui.")
+            .Tip("Needs the Mapsui.WinUI package and internet access for the tiles. This sample only uses it on Windows. For the other heads there is Mapsui.Uno.WinUI, built for Uno 7 since 5.3.")
             .Find("openstreetmap", "osm", "geolocation", "location", "tiles"),
 
         new ApiSample("mediaplayerelement", "MediaPlayerElement", Graphics, Symbol.Video, "Plays a video with the standard transport controls.",

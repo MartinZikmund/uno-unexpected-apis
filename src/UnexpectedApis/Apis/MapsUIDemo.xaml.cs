@@ -47,7 +47,7 @@ public sealed partial class MapsUIDemo : UserControl
             Show($"The map couldn't start: {ex.Message}");
         }
 #else
-        Show("Mapsui.Uno.WinUI is built for Uno Platform 6 and fails to load on Uno 7.1, so the map is only available on the Windows head for now.");
+        Show("The map is only available on the Windows head for now.");
 #endif
     }
 
