@@ -42,16 +42,17 @@ public sealed partial class NetworkInformationDemo : UserControl
 
     private void OnNetworkStatusChanged(object sender) => DispatcherQueue.TryEnqueue(UpdateConnectivity);
 
-    private void UpdateConnectivity()
+    private async void UpdateConnectivity()
     {
         try
         {
-            ConnectionProfile? profile = NetworkInformation.GetInternetConnectionProfile();
-            NetworkConnectivityLevel level = profile?.GetNetworkConnectivityLevel() ?? NetworkConnectivityLevel.None;
+            // On Windows these calls wait for another process. On the UI thread that can re-enter XAML and crash the app.
+            NetworkConnectivityLevel? level = await Task.Run(
+                () => NetworkInformation.GetInternetConnectionProfile()?.GetNetworkConnectivityLevel());
             bool online = level == NetworkConnectivityLevel.InternetAccess;
             OnlineImage.Visibility = online ? Visibility.Visible : Visibility.Collapsed;
             OfflineImage.Visibility = online ? Visibility.Collapsed : Visibility.Visible;
-            StatusText.Text = profile is null ? "No connection profile: offline." : $"Connectivity level: {level}";
+            StatusText.Text = level is null ? "No connection profile: offline." : $"Connectivity level: {level}";
         }
         catch (Exception ex) when (ex is NotImplementedException or NotSupportedException or UnauthorizedAccessException)
         {

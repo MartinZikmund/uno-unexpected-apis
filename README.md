@@ -6,7 +6,7 @@
 
 [![CI](https://github.com/MartinZikmund/uno-unexpected-apis/actions/workflows/ci.yml/badge.svg)](https://github.com/MartinZikmund/uno-unexpected-apis/actions/workflows/ci.yml)
 [![Deploy](https://github.com/MartinZikmund/uno-unexpected-apis/actions/workflows/static-web-apps-deploy.yml/badge.svg)](https://github.com/MartinZikmund/uno-unexpected-apis/actions/workflows/static-web-apps-deploy.yml)
-![Uno Platform 7.1](https://img.shields.io/badge/Uno%20Platform-7.1-5534E0)
+![Uno Platform 7.2](https://img.shields.io/badge/Uno%20Platform-7.2-5534E0)
 ![.NET 11](https://img.shields.io/badge/.NET-11-512BD4)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 
@@ -70,7 +70,7 @@ Sensor samples only come alive on a phone or tablet. The rest work almost everyw
 
 ## Run it
 
-You need the .NET 11 SDK. [uno-check](https://aka.platform.uno/uno-check) sets up everything else. `src/global.json` pins `Uno.Sdk` to a 7.1 dev build.
+You need the .NET 11 SDK. [uno-check](https://aka.platform.uno/uno-check) sets up everything else. `src/global.json` pins `Uno.Sdk` to a 7.2 dev build.
 
 ```shell
 cd src

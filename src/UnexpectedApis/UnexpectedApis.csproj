@@ -19,7 +19,6 @@
       MediaElement;
       WebView;
       Mvvm;
-      SkiaRenderer;
       SpellChecking;
     </UnoFeatures>
   </PropertyGroup>
